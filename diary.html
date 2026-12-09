@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gig Diary | Liam White Music</title>
+  <meta name="description" content="Upcoming gigs from Liam White and his Little Big Band: Bublé and Diamond shows, jive nights, piano sessions and quiz nights across the New Forest and South Coast.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gig Diary | Liam White Music">
+  <meta property="og:description" content="Upcoming gigs from Liam White and his Little Big Band: Bublé and Diamond shows, jive nights, piano sessions and quiz nights across the New Forest and South Coast.">
+  <meta property="og:image" content="https://static.wixstatic.com/media/73eb50_682aa8ed77dc43febd82835f13150795~mv2.jpg/v1/fill/w_1200,h_630,al_c,q_80/stage.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#09090d">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Liam White Music, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#d9a84e" stroke-width="1.5"/><text x="32" y="42" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-style="italic" font-size="28" fill="#f4ecdc">LW</text></svg>
+      <span>Liam White<small>MUSIC</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="./#shows">Shows</a>
+      <a href="diary.html" aria-current="page">Gig diary</a>
+      <a href="weddings.html">Weddings</a>
+      <a href="./#videos">Watch</a>
+      <a href="./#about">About</a>
+      <a class="btn" href="#enquire">Check a date</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero page-hero--short">
+    <img src="assets/img/stage-682aa8ed77dc-2200.jpg" alt="The stage set with lit LW music stands" fetchpriority="high">
+    <div class="wrap">
+      <span class="eyebrow">Gig diary</span>
+      <h1 class="display">Come and <em>hear it live.</em></h1>
+      <p class="lede" style="color:rgba(244,236,220,.85)"><span data-gig-count></span> upcoming dates across the New Forest and the South Coast. Tap <b>+ Calendar</b> to save one to your phone.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gigs" style="padding-top:clamp(3rem,6vw,5rem)">
+    <div class="wrap">
+      <div class="feature-show reveal" data-featured>
+        <div class="feature-show__img">
+          <img src="assets/img/liam-and-tony-12ee83d382f6-1200.jpg" alt="Liam and his dad Tony singing together in Santa hats" loading="lazy">
+        </div>
+        <div class="feature-show__body">
+          <span class="eyebrow">Spotlight show</span>
+          <span class="when" data-f-when></span>
+          <h3 data-f-title></h3>
+          <p data-f-where style="margin:0;color:var(--muted)"></p>
+          <span class="price" data-f-price></span>
+          <div><a class="btn" data-f-link href="#" target="_blank" rel="noopener">Book tickets</a></div>
+        </div>
+      </div>
+      <div class="diary-layout">
+        <div>
+          <span class="eyebrow reveal">Want Liam at your venue?</span>
+          <h2 class="display reveal" style="font-size:clamp(2.2rem,4vw,3.4rem)">Dates go <em>fast</em> in December.</h2>
+          <p class="lede reveal">Pubs, clubs, restaurants and private parties: get in touch for availability.</p>
+          <a class="btn reveal" href="#enquire">Check a date</a>
+        </div>
+        <div data-gigs data-group></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ENQUIRE -->
+  <section class="section section--night" id="enquire">
+    <div class="wrap enquire">
+      <div>
+        <span class="eyebrow reveal">Bookings</span>
+        <h2 class="display reveal">Is your date <em>still free?</em></h2>
+        <p class="lede reveal">Tell Liam a little about your event and he'll come back with availability, the right line-up and a quote.</p>
+        <ul class="contact-lines reveal">
+          <li><a href="mailto:liamwhitemusic@hotmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>liamwhitemusic@hotmail.com</a></li>
+          <li><a href="tel:+447469930412"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>07469 930412</a></li>
+        </ul>
+        <p class="promise reveal">Liam replies to every enquiry personally, usually within 24 hours.</p>
+      </div>
+      <form class="form reveal" id="enquiry-form" data-delay="1">
+        <div class="field field--full">
+          <label>What's the occasion?</label>
+          <div class="chips" role="radiogroup" aria-label="Occasion">
+            <label><input type="radio" name="occasion" value="Wedding"><span>Wedding</span></label>
+            <label><input type="radio" name="occasion" value="Private party"><span>Private party</span></label>
+            <label><input type="radio" name="occasion" value="Corporate event"><span>Corporate</span></label>
+            <label><input type="radio" name="occasion" value="Venue / club booking"><span>Venue or club</span></label>
+            <label><input type="radio" name="occasion" value="Something else"><span>Something else</span></label>
+          </div>
+        </div>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="f-date">Event date</label><input id="f-date" name="date" type="date"></div>
+        <div class="field"><label for="f-venue">Venue or area</label><input id="f-venue" name="venue" placeholder="e.g. Rhinefield House"></div>
+        <div class="field">
+          <label for="f-act">Interested in</label>
+          <select id="f-act" name="act">
+            <option value="">Not sure yet</option>
+            <option>The Little Big Band</option>
+            <option>Six-piece</option>
+            <option>Five-piece</option>
+            <option>Four-piece</option>
+            <option>The Liam White Trio</option>
+            <option>The Bublé Experience</option>
+            <option>Bublé &amp; Diamond Show</option>
+            <option>Solo piano set</option>
+            <option>Wedding ceremony music</option>
+          </select>
+        </div>
+        <div class="field field--full"><label for="f-msg">Tell us about it</label><textarea id="f-msg" name="message" placeholder="Number of guests, timings, songs you love…"></textarea></div>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-big"><a href="#enquire">Let's make it <em>swing.</em></a></p>
+    <div class="footer-grid">
+      <span>© <span data-year></span> Liam White Music · Ashurst, New Forest</span>
+      <nav aria-label="Footer">
+        <a href="diary.html">Gig diary</a>
+        <a href="weddings.html">Weddings</a>
+        <a href="https://liam-white-music.sumup.link/" target="_blank" rel="noopener">Shop</a>
+        <a href="mailto:liamwhitemusic@hotmail.com">Email</a>
+      </nav>
+      <div class="socials">
+        <a href="https://www.facebook.com/liamwhitemusicuk/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.2-1.5 1.5-1.5H17V2h-2.6C11.6 2 11 3.8 11 6v2H9v3h2v11h3V11h2.6l.4-3z"/></svg></a>
+        <a href="https://www.instagram.com/liam_white_music/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c-.1-1.6-.4-3-1.6-4.2C19.1 2.6 17.6 2.2 16 2.1 14.4 2 9.6 2 8 2.1c-1.6.1-3 .4-4.2 1.6C2.6 4.9 2.2 6.4 2.1 8 2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2 1.2 1.2 2.6 1.6 4.2 1.6 1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6 1.2-1.2 1.6-2.6 1.6-4.2.1-1.6.1-6.4 0-8zm-2.1 9.8a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7a3.2 3.2 0 0 1 1.8-1.8c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></a>
+        <a href="https://www.youtube.com/watch?v=Rnyz9EGGw3E" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15V9l5.7 3-5.7 3z"/></svg></a>
+      </div>
+    </div>
+    <p class="credit">Website created by <a href="https://parkertech.co.uk/" target="_blank" rel="noopener">Parker Tech Ltd</a></p>
+  </div>
+</footer>
+
+
+<script src="js/content.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
