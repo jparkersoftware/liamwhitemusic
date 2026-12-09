@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gig Diary | Liam White Music</title>
   <meta name="description" content="Upcoming gigs from Liam White and his Little Big Band: Bublé and Diamond shows, jive nights, piano sessions and quiz nights across the New Forest and South Coast.">
@@ -10,6 +11,8 @@
   <meta property="og:description" content="Upcoming gigs from Liam White and his Little Big Band: Bublé and Diamond shows, jive nights, piano sessions and quiz nights across the New Forest and South Coast.">
   <meta property="og:image" content="https://jparkersoftware.github.io/liamwhitemusic/assets/img/stage-682aa8ed77dc-1200.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jparkersoftware.github.io/liamwhitemusic/diary.html">
+  <meta property="og:url" content="https://jparkersoftware.github.io/liamwhitemusic/diary.html">
   <meta name="theme-color" content="#09090d">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -41,11 +44,11 @@
 
 <main id="main">
   <section class="page-hero page-hero--short">
-    <img src="assets/img/stage-682aa8ed77dc-2200.jpg" alt="The stage set with lit LW music stands" fetchpriority="high">
+    <img src="assets/img/stage-682aa8ed77dc-2200.jpg" width="2200" height="1100" alt="The stage set with lit LW music stands" fetchpriority="high">
     <div class="wrap">
       <span class="eyebrow">Gig diary</span>
       <h1 class="display">Come and <em>hear it live.</em></h1>
-      <p class="lede" style="color:rgba(244,236,220,.85)"><span data-gig-count></span> upcoming dates across the New Forest and the South Coast. Tap <b>+ Calendar</b> to save one to your phone.</p>
+      <p class="lede" style="color:rgba(244,236,220,.85)" data-gig-line data-empty="New dates across the New Forest and the South Coast are added all the time. Get in touch to book Liam for your venue."><span data-gig-count></span> upcoming dates across the New Forest and the South Coast. Tap <b>+ Calendar</b> to save one to your phone.</p>
     </div>
   </section>
 
@@ -53,12 +56,12 @@
     <div class="wrap">
       <div class="feature-show reveal" data-featured>
         <div class="feature-show__img">
-          <img src="assets/img/liam-and-tony-12ee83d382f6-1200.jpg" alt="Liam and his dad Tony singing together in Santa hats" loading="lazy">
+          <img src="assets/img/liam-and-tony-12ee83d382f6-1200.jpg" width="1200" height="900" alt="Liam and his dad Tony singing together in Santa hats" loading="lazy">
         </div>
         <div class="feature-show__body">
           <span class="eyebrow">Spotlight show</span>
           <span class="when" data-f-when></span>
-          <h3 data-f-title></h3>
+          <h2 data-f-title></h2>
           <p data-f-where style="margin:0;color:var(--muted)"></p>
           <span class="price" data-f-price></span>
           <div><a class="btn" data-f-link href="#" target="_blank" rel="noopener">Book tickets</a></div>
@@ -90,10 +93,10 @@
         </ul>
         <p class="promise reveal">Liam replies to every enquiry personally, usually within 24 hours.</p>
       </div>
-      <form class="form reveal" id="enquiry-form" data-delay="1">
+      <form class="form reveal" id="enquiry-form" data-delay="1" action="mailto:liamwhitemusic@hotmail.com" method="post" enctype="text/plain">
         <div class="field field--full">
-          <label>What's the occasion?</label>
-          <div class="chips" role="radiogroup" aria-label="Occasion">
+          <p class="field-label" id="occ-label">What's the occasion?</p>
+          <div class="chips" role="radiogroup" aria-labelledby="occ-label">
             <label><input type="radio" name="occasion" value="Wedding"><span>Wedding</span></label>
             <label><input type="radio" name="occasion" value="Private party"><span>Private party</span></label>
             <label><input type="radio" name="occasion" value="Corporate event"><span>Corporate</span></label>

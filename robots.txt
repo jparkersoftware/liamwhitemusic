@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jparkersoftware.github.io/liamwhitemusic/sitemap.xml

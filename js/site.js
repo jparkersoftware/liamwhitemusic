@@ -14,7 +14,9 @@
     const open = document.body.classList.toggle("nav-open");
     toggle.setAttribute("aria-expanded", open);
   });
-  $$(".nav a").forEach(a => a.addEventListener("click", () => { document.body.classList.remove("nav-open"); toggle?.setAttribute("aria-expanded", false); }));
+  const closeNav = () => { document.body.classList.remove("nav-open"); toggle?.setAttribute("aria-expanded", false); };
+  $$(".nav a").forEach(a => a.addEventListener("click", closeNav));
+  addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("nav-open")) { closeNav(); toggle?.focus(); } });
 
   /* ---------- Gigs ---------- */
   const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -28,6 +30,7 @@
   const isToday = d => d.getTime() === today.getTime();
   const TYPE = { band: "Band", buble: "Bublé", diamond: "Bublé & Diamond", piano: "Piano", quiz: "Quiz", private: "Event" };
 
+  const icsText = s => String(s).replace(/\\/g, "\\\\").replace(/[,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
   const ics = g => {
     const ymd = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
     const end = new Date(g.d); end.setDate(end.getDate() + 1);
@@ -35,12 +38,12 @@
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Liam White Music//Gigs//EN", "BEGIN:VEVENT",
       `UID:${g.date}-${g.venue.replace(/\W+/g, "")}@liamwhitemusic`, `DTSTAMP:${ymd(new Date())}T000000Z`,
       `DTSTART;VALUE=DATE:${ymd(g.d)}`, `DTEND;VALUE=DATE:${ymd(end)}`,
-      `SUMMARY:Liam White — ${head(g)}`, `LOCATION:${g.venue}, ${g.town}`,
-      `DESCRIPTION:${g.time ? "Starts " + g.time + ". " : ""}${g.tickets ? "Tickets: " + g.tickets : "liamwhitemusic"}`,
+      `SUMMARY:${icsText("Liam White — " + head(g))}`, `LOCATION:${icsText(g.venue + ", " + g.town)}`,
+      `DESCRIPTION:${icsText((g.time ? "Starts " + g.time + ". " : "") + (g.tickets ? "Tickets: " + g.tickets : "Liam White Music"))}`,
       "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n");
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([body], { type: "text/calendar" }));
+    a.href = URL.createObjectURL(new Blob([body], { type: "text/calendar;charset=utf-8" }));
     a.download = `liam-white-${g.date}.ics`; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
@@ -79,6 +82,7 @@
     el.addEventListener("click", e => { const b = e.target.closest("[data-ics]"); if (b) ics(list[+b.dataset.ics]); });
   });
   $$("[data-gig-count]").forEach(el => el.textContent = upcoming.length);
+  if (!upcoming.length) $$("[data-gig-line]").forEach(el => { el.textContent = el.dataset.empty; });
 
   // Hero "next show" chip
   const next = upcoming.find(g => g.featured) || upcoming[0];
@@ -215,6 +219,10 @@
     addEventListener("keydown", e => {
       if (!lb.classList.contains("open")) return;
       if (e.key === "Escape") close(); if (e.key === "ArrowRight") show(idx + 1); if (e.key === "ArrowLeft") show(idx - 1);
+      if (e.key === "Tab") {
+        const f = $$("button", lb), i = f.indexOf(document.activeElement);
+        e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
     });
   }
 

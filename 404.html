@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found | Liam White Music</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" id="fav" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,8 +28,16 @@
     <span>Error 404</span>
     <h1>Wrong <em>note.</em></h1>
     <p>That page has left the stage. The show goes on back at the home page.</p>
-    <a href="/">Take me home</a>
+    <a href="/" id="home">Take me home</a>
   </main>
   <p class="credit">Website created by <a href="https://parkertech.co.uk/" target="_blank" rel="noopener">Parker Tech Ltd</a></p>
+  <script>
+    // On a github.io project site the home page lives under /<repo>/, not at the root
+    if (location.hostname.endsWith("github.io")) {
+      var base = "/" + location.pathname.split("/")[1] + "/";
+      document.getElementById("home").href = base;
+      document.getElementById("fav").href = base + "assets/favicon.svg";
+    }
+  </script>
 </body>
 </html>

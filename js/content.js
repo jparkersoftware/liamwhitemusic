@@ -29,12 +29,12 @@ window.SITE = {
    --------------------------------------------------------------------- */
 window.GIGS = [
   { date: "2026-11-20", title: "Piano Set", venue: "The Red Lion", town: "Milford on Sea", type: "piano" },
-  { date: "2026-11-21", title: "Christmas Lights Switch-On", venue: "Romsey Town Centre", town: "Romsey", type: "private" },
+  { date: "2026-11-21", title: "Christmas Lights Switch-On", venue: "Romsey", town: "Romsey", type: "private" },
   { date: "2026-11-21", title: "Bublé & Diamond Show", venue: "The Lighthouse", town: "Milford on Sea", type: "diamond" },
   { date: "2026-11-24", time: "8pm", title: "Monthly Music Quiz", venue: "The Pilgrim Inn", town: "Marchwood", type: "quiz" },
   { date: "2026-11-25", time: "7.30pm", title: "Monthly Music Quiz", venue: "The Bear of Burton", town: "Christchurch", type: "quiz" },
   { date: "2026-11-27", title: "Bublé Show", venue: "The Oaks", town: "Highcliffe", type: "buble" },
-  { date: "2026-11-28", time: "5pm", title: "Christmas Lights Switch-On", venue: "Lyndhurst High Street", town: "Lyndhurst", type: "private" },
+  { date: "2026-11-28", time: "5pm", title: "Christmas Lights Switch-On", venue: "Lyndhurst", town: "Lyndhurst", type: "private" },
   { date: "2026-11-28", time: "8–10pm", title: "Three-Piece Band", venue: "The Fox & Hounds", town: "Lyndhurst", type: "band" },
   { date: "2026-11-29", time: "1–3pm", title: "Sunday Piano Session", venue: "Colin Nash Restaurant", town: "Christchurch", type: "piano" },
 
