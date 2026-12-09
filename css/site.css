@@ -490,3 +490,127 @@ h3 { font-family: var(--display); font-weight: 500; font-size: 1.7rem; line-heig
 .credit { margin: 1.6rem 0 0; font-size: .78rem; letter-spacing: .04em; color: rgba(168,161,147,.75); text-align: center; }
 .credit a { color: inherit; text-underline-offset: 3px; text-decoration-color: rgba(217,168,78,.5); }
 .credit a:hover { color: var(--brass); }
+
+/* ==========================================================================
+   Phones — swipeable rows, tighter rhythm, thumb-reach actions
+   ========================================================================== */
+
+/* Sticky call / book bar (injected by site.js) */
+.mbar { display: none; }
+@media (max-width: 760px) {
+  .mbar {
+    position: fixed; z-index: 60; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: auto 1fr; gap: .5rem; padding: .5rem;
+    background: rgba(16,17,25,.88); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 18px 40px -12px rgba(0,0,0,.7);
+    transform: translateY(160%); transition: transform .45s var(--ease);
+  }
+  .mbar.is-on { transform: none; }
+  .mbar a { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; border-radius: 999px; text-decoration: none; font: 600 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .mbar .call { padding: 0 1.1rem; border: 1px solid var(--line); color: var(--cream); }
+  .mbar .call svg { width: 18px; height: 18px; stroke: var(--brass); fill: none; stroke-width: 1.7; }
+  .mbar .book { background: var(--brass); color: var(--ink); }
+  .site-footer { padding-bottom: 6.5rem; }
+}
+
+@media (max-width: 700px) {
+  body { font-size: 1rem; }
+  .section { padding: 4.25rem 0; }
+  .section-head { margin-bottom: 2rem; }
+  .display { font-size: clamp(2.35rem, 10.5vw, 3.2rem); margin: .7rem 0 1rem; }
+  .lede { font-size: 1.05rem; }
+  .eyebrow { font-size: .68rem; letter-spacing: .24em; }
+  .btn { padding: 1rem 1.35rem; min-height: 48px; }
+  .hero__ctas .btn { flex: 1 1 auto; justify-content: center; }
+
+  /* Hero: keep the face in frame and the copy compact */
+  .hero { padding-top: 110px; }
+  .hero__title { font-size: clamp(3.4rem, 17vw, 5rem); }
+  .hero__foot p { font-size: 1.02rem; }
+  .next-chip { max-width: none; }
+
+  /* Horizontal swipe rows */
+  .swipe {
+    display: flex !important; gap: .85rem; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    margin-inline: calc(-1 * var(--gutter)); padding: .25rem var(--gutter) 1rem;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > * { scroll-snap-align: start; flex: 0 0 84%; }
+  .swipe .reveal { opacity: 1; transform: none; }
+  .swipe-hint { display: flex !important; align-items: center; gap: .6rem; margin-top: .4rem; color: var(--muted); font: 600 .66rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+  .swipe-hint i { display: flex; gap: .35rem; margin-left: auto; }
+  .swipe-hint i b { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: background .3s, width .3s; }
+  .swipe-hint i b.on { background: var(--brass); width: 18px; border-radius: 3px; }
+
+  /* Show cards as a swipe deck */
+  .show, .show--wide { min-height: 470px; padding: 1.4rem; }
+  .show::before { background: linear-gradient(180deg, rgba(9,9,13,.05) 20%, rgba(9,9,13,.96) 78%); }
+  .show h3 { font-size: 1.9rem; }
+  .show p { font-size: .95rem; }
+
+  /* Videos: one big, the rest swipe */
+  .videos.swipe > .video, .videos.swipe > .video:first-child { aspect-ratio: 16 / 9; min-height: 0; grid-column: auto; grid-row: auto; }
+  .videos.swipe > .video .play { width: 60px; height: 60px; }
+  .video:first-child .cap strong, .video .cap strong { font-size: 1.15rem; }
+
+  /* Band builder: squarer stage so seats breathe */
+  .stage { aspect-ratio: 1 / 1.02; }
+  .builder__steps { gap: .4rem; margin: 1.4rem 0 1.2rem; }
+  .builder__steps button { width: 48px; height: 48px; font-size: 1.3rem; }
+  .builder__name { min-height: 0; }
+  .builder__desc { min-height: 0; }
+
+  /* Gigs: date column narrower, actions inline */
+  .gig { padding: 1.1rem 0; }
+  .gig__what strong { font-size: 1.2rem; }
+  .gig__actions a, .gig__actions button { min-height: 40px; }
+
+  /* Bublé & Diamond, about */
+  .duet__img img { aspect-ratio: 1 / 1.05; }
+  .duet__img .badge { width: 104px; height: 104px; font-size: .92rem; right: .8rem; bottom: 1rem; }
+  .about__photos img:nth-child(2) { margin-top: 2rem; }
+  .facts b { font-size: 2rem; }
+  .facts span { font-size: .78rem; }
+
+  /* Gallery: two tidy columns */
+  .gallery { columns: 2; column-gap: .55rem; }
+  .gallery button { margin-bottom: .55rem; border-radius: 10px; }
+
+  .review { padding: 1.6rem; }
+  .cause { padding: 1.5rem; gap: 1rem; grid-template-columns: 1fr; }
+  .footer-big { font-size: clamp(2.8rem, 14vw, 4rem); margin-bottom: 2rem; }
+  .footer-grid { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+
+  /* Wedding page */
+  .moment { padding: 1.6rem 0 1.6rem 2rem; }
+  .moment::before { top: 2rem; }
+  .venues li { font-size: 1.1rem; }
+  .page-hero { min-height: 82svh; padding-top: 110px; }
+  .page-hero .display { font-size: clamp(2.7rem, 12.5vw, 3.6rem); }
+  .split img { aspect-ratio: 1 / 1.05; }
+}
+.swipe-hint { display: none; }
+
+/* No hover on touch screens: show the hover-only details */
+@media (hover: none) {
+  .record .disc { transform: translateX(32%); }
+  .show img { filter: saturate(1); }
+}
+
+/* Keep form fields and grids from forcing the page wider than the phone */
+.enquire, .diary-layout, .builder, .duet, .about, .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+.diary-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+.builder { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.duet, .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.about { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.field, .field input, .field select, .field textarea { min-width: 0; max-width: 100%; }
+.field input[type="date"] { min-height: 3.2rem; -webkit-appearance: none; appearance: none; text-align: left; }
+@media (max-width: 900px) { .diary-layout, .builder { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .enquire, .duet, .about, .split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .form { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .gig::before { inset: 0 -.6rem; } }
+.chips label { position: relative; }
+.chips input { width: 1px; height: 1px; left: 0; top: 0; padding: 0; margin: 0; border: 0; }

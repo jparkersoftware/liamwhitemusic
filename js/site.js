@@ -247,6 +247,35 @@
     const r = $(`input[name=occasion][value="${document.body.dataset.occasion}"]`, form); if (r) r.checked = true;
   }
 
+
+  /* ---------- Phones: swipe-row dots + sticky call/book bar ---------- */
+  $$("[data-swipe]").forEach(row => {
+    const hint = row.nextElementSibling && row.nextElementSibling.classList.contains("swipe-hint") ? row.nextElementSibling : null;
+    const dots = hint && $("i", hint);
+    if (!dots) return;
+    const update = () => {
+      const kids = [...row.children]; if (!kids.length) return;
+      const step = kids.length > 1 ? kids[1].offsetLeft - kids[0].offsetLeft : 1;
+      const i = Math.min(kids.length - 1, Math.round(row.scrollLeft / step));
+      [...dots.children].forEach((b, n) => b.classList.toggle("on", n === i));
+    };
+    dots.innerHTML = [...row.children].map(() => "<b></b>").join("");
+    row.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    update();
+  });
+
+  if (SITE.phoneIntl) {
+    const bar = document.createElement("nav");
+    bar.className = "mbar"; bar.setAttribute("aria-label", "Quick contact");
+    bar.innerHTML = '<a class="call" href="tel:' + SITE.phoneIntl + '" aria-label="Call Liam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a><a class="book" href="#enquire">Check your date</a>';
+    document.body.appendChild(bar);
+    const enq = $("#enquire");
+    let enqVisible = false;
+    const tick = () => bar.classList.toggle("is-on", scrollY > innerHeight * .7 && !enqVisible && !document.body.classList.contains("nav-open"));
+    if ("IntersectionObserver" in window && enq) new IntersectionObserver(([e]) => { enqVisible = e.isIntersecting; tick(); }, { threshold: .15 }).observe(enq);
+    addEventListener("scroll", tick, { passive: true }); tick();
+  }
+
   /* ---------- Reveal on scroll ---------- */
   const io = "IntersectionObserver" in window && new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
